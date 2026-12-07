@@ -1,2 +1,3 @@
-def hello() -> str:
-    return "Hello from tasksforge!"
+import logging
+
+logging.getLogger("tasksforge").addHandler(logging.NullHandler())
