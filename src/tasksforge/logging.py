@@ -2,18 +2,19 @@ import contextvars
 import json
 from datetime import UTC, datetime
 import logging
+from typing import Any
 
 _job_context: contextvars.ContextVar[dict] = contextvars.ContextVar(
     "tasksforge_job_context", default={}
 )
 
 
-def bind_job(**fields):
+def bind_job(**fields: Any) -> contextvars.Token[dict]:
     """Attach fields (job_id, task_name...) to every log record in this async context."""
     return _job_context.set({**_job_context.get(), **fields})
 
 
-def unbind_job(token) -> None:
+def unbind_job(token: contextvars.Token[dict]) -> None:
     _job_context.reset(token)
 
 

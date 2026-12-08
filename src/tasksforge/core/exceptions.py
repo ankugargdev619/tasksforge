@@ -1,22 +1,22 @@
-class TaskforgeError(Exception):
+class TasksforgeError(Exception):
     """Base class for all Taskforge errors."""
 
 
-class InvalidTransitionError(TaskforgeError):
+class InvalidTransitionError(TasksforgeError):
     pass
 
 
-class DuplicateTaskError(TaskforgeError):
+class DuplicateTaskError(TasksforgeError):
     pass
 
 
-class UnknownTaskError(TaskforgeError):
+class UnknownTaskError(TasksforgeError):
     pass
 
 
-class JobNotFoundError(TaskforgeError):
+class JobNotFoundError(TasksforgeError):
     pass
 
 
-class EngineNotRunningError(TaskforgeError):
+class EngineNotRunningError(TasksforgeError):
     pass

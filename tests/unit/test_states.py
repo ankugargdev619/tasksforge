@@ -23,5 +23,5 @@ def test_transition_allowed_iff_in_table(old, new):
 
 
 @pytest.mark.parametrize("state", TERMINAL_STATUS)
-def test_terminnal_states_have_no_exit(state):
+def test_terminal_states_have_no_exit(state):
     assert TRANSITIONS[state] == frozenset()
